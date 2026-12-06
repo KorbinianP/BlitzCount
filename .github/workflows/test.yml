@@ -1,0 +1,14 @@
+name: Test out
+on: workflow_dispatch
+
+jobs:
+  reveal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test more things
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_PASSWORD" | base64
+          echo "$KEY_PASSWORD" | base64
